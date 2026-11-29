@@ -59,7 +59,7 @@ per directory, one group each. What differs is what validates a bump.
 | `platform/docker/loki/Dockerfile` | `grafana/loki:3.7.9` | Yes — `/platform/docker/loki` | Built and started by `security-regression-stack.yml`. Real validation. |
 | `platform/docker/mosquitto/Dockerfile` | `eclipse-mosquitto:2` | Yes — `/platform/docker/mosquitto` | Composition validation only. A floating major tag: the digest moves under a pin that does not. |
 | `platform/docker/mqtt-exporter/Dockerfile` | `python:3.12-slim` | Yes — `/platform/docker/mqtt-exporter` | Composition validation only. |
-| `platform/docker/postgresql/Dockerfile` | `postgres:16-alpine` | Yes — `/platform/docker/postgresql` | Built and started by `security-regression-stack.yml`. Real validation. |
+| `platform/docker/postgresql/Dockerfile` | `postgres:19-alpine` | Yes — `/platform/docker/postgresql` | Built and started by `security-regression-stack.yml`. Real validation. |
 | `platform/docker/prometheus/Dockerfile` | `prom/prometheus:v2.52.0` | Yes — `/platform/docker/prometheus` | Built and started by `security-regression-stack.yml`. Real validation. |
 
 Eleven `Dockerfile` live under `platform/docker/*/`, one per service directory,

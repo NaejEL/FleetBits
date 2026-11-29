@@ -191,7 +191,12 @@ services:
       context: ./postgresql
     container_name: fleetbits-postgresql
     volumes:
-      - postgresql_data:/var/lib/postgresql/data
+      # postgres 18+ stores data in a major-version-specific directory under
+      # /var/lib/postgresql (see docker-library/postgres#1259), so the volume
+      # must cover the parent. Mounted on .../data the image refuses to start:
+      #   Error: in 18+, these Docker images are configured to store database
+      #   data in a format which is compatible with "pg_ctlcluster"
+      - postgresql_data:/var/lib/postgresql
     environment:
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
       FLEET_DB_PASSWORD: "${FLEET_DB_PASSWORD}"
