@@ -1,4 +1,4 @@
-FROM grafana/loki:3.7.9
+FROM grafana/loki:3.7.11
 
 # No RUN here, deliberately: since 3.7 the upstream image is distroless and has
 # no /bin/sh, so `RUN mkdir -p /etc/loki` fails the build with
