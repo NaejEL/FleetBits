@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# harness: claude-skills 3.0.6 (core 4.1.5)
+# harness: claude-skills 3.0.7 (core 4.1.6)
 # >>> harness.ci >>>
 # Runs a headless software-factory cycle on an already approved spec.
 # Usage: ci/factory.sh <spec-path> [--yolo]

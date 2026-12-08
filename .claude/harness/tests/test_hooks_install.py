@@ -146,12 +146,17 @@ class InstallTest(helpers.TempDirCase):
                '>/dev/null 2>&1 && t="timeout 3"; p=; for c in python python3 py; do a=; [ "$c" = py ] && a=-3; $t "$c" $a '
                '-c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1 && { p=$c; break; }; done; '
                '[ -n "$p" ] || exit 0; "$p" $a "$f" %s; rc=$?; [ "$rc" -eq 2 ] && exit 2; exit 0')
-        data = {"hooks": {"PreToolUse": [
-            {"matcher": hooks_install.EDIT_TOOLS, "hooks": [{"type": "command", "command": old % "pre-edit", "timeout": 10}]}]}}
-        path = self.settings(json.dumps(data))
-        self.assertEqual(hooks_install.apply(self.tmp, "python")["entries"]["pre-edit"], hooks_install.UPDATED)
-        written = json.loads(path.read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
-        self.assertEqual(written, hooks_install.command_for("python", "pre-edit"))
+        first = ('f="$CLAUDE_PROJECT_DIR/.claude/harness/hooks/hook.py"; [ -f "$f" ] || exit 0; t=; command -v timeout '
+                 '>/dev/null 2>&1 && t="timeout 3"; p=; for c in python python3 "py -3"; do $t $c -c "" >/dev/null 2>&1 '
+                 '&& { p=$c; break; }; done; [ -n "$p" ] || exit 0; $p "$f" %s; rc=$?; [ "$rc" -eq 2 ] && exit 2; exit 0')
+        for form in (old, first):                    # the reviewed 4.0.2+ form, then the first one of core 4.0.1
+            data = {"hooks": {"PreToolUse": [
+                {"matcher": hooks_install.EDIT_TOOLS, "hooks": [{"type": "command", "command": form % "pre-edit", "timeout": 10}]}]}}
+            path = self.settings(json.dumps(data))
+            self.assertEqual(hooks_install.apply(self.tmp, "python")["entries"]["pre-edit"], hooks_install.UPDATED, form)
+            written = json.loads(path.read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+            self.assertEqual(written, hooks_install.command_for("python", "pre-edit"))
+        self.assertIsNone(hooks_install._LEGACY_EXIT_PROBE.match(hooks_install.command_for("python", "pre-edit")))
 
     def test_hk02_cli_with_a_lint_file(self):
         """HK-02, HL-01: `hooks install --lint-file` writes hooks.lint (consumed file) then merges the three entries."""

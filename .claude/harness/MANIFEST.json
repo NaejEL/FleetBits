@@ -1,15 +1,15 @@
 {
-  "core_version": "4.1.5",
+  "core_version": "4.1.6",
   "repo": {
-    "commit": "93de199230a576a5acb0014aa9836d8c3a1aa903",
-    "describe": "3.0.6",
+    "commit": "5eec0b92b4274d091a3e6f80fc59ff2f821ea5b5",
+    "describe": "3.0.7",
     "dirty": false
   },
-  "entry": "eed5eebb6e578cd878473421042cd778e5fde2755b4b816815675761d7d6c302",
+  "entry": "0e6d45c7abc14ffb2e975e87fe13489a46726ee7e5566ffc74be98952e4b6f87",
   "files": {
     "STAMP.md": "5f8cf7bbbb0ad66444cef1743d8b145bcb7f77941034309811852aafdd6fe7be",
     "harness.py": "9f369dd082326faa951e853df81d0a0d4043f295a226eea587579c0d491d599c",
-    "hcore/__init__.py": "2badbc9243d02f25e7ae3bf62a828ea830d3165c4c63d9fc88a09b6d18dda6ab",
+    "hcore/__init__.py": "efb2f6dbc151bfb84830ff3ca2b304703d87ceb4cf1fa25618251a30d37bd1cf",
     "hcore/aliases.py": "8fdfa3b2dec6d306f93b80e0fe771db45643a8fb7d3227c59cabd8c4b28de10c",
     "hcore/audit.py": "c0342384fcb170899986b19616cc85ad7a573e20e54cc4c982d7d4dc43413ec7",
     "hcore/automerge.py": "b64df7e2df1ef6823e8d78f5b453203c75da11530b894c60aa4f572135bad22e",
@@ -30,7 +30,7 @@
     "hcore/ghflow.py": "ddfd833f5d38157a2cd25521bf8d39b8d7a709d1a6e71f28e97a40e21b2f6611",
     "hcore/guard.py": "e0cfa867575cfeec516a09007a7b91526519b4450553e16e5116d340c4e02424",
     "hcore/history.py": "afde047d7503710d45f3abfc030c3d7337880fb50066565587b801a3cae6fd0e",
-    "hcore/hooks_install.py": "528cd5635e862a7abc43f98341f341651cbb32dc6fdc06d0dbab2b3b6fd0d267",
+    "hcore/hooks_install.py": "7af0d2a7c9a14874776200573eb91b3b31802e3fda7afbfd52c286d8f1f35755",
     "hcore/interp.py": "476cdd00eaa751766731c22e2cd8d29f8cb35d8adfcf67eed80ffff64e398e1c",
     "hcore/journal.py": "427ebbc30cabddbd1b0b35f2386b8894167c5c690e1c6993d76b1df5d7ec6fa9",
     "hcore/jsonc.py": "82c50a4ac8300512c8d5f740025ce4b9bacb0d9d9f26f721ba54df990f3499f9",
@@ -64,7 +64,7 @@
     "hcore/verdicts.py": "cb5e559959df95a2612ce7b6247796430d512f23dc5afd1e181c447a0029af91",
     "hcore/version.py": "0d0b0661ca6cf13c14ff77b812d933d6d4165c4ec159cf9abdb5bfd384a304f0",
     "hcore/worktrees.py": "f114ab9563ecc4325d0409f228629960d69c21cc13d90d49f8217e944afebf65",
-    "history.json": "b0e469f5819310a6985011980107e32db529141a7fd9b019fd25d9e4987b3aa5",
+    "history.json": "44981607884c06ca22696204a3ffae971ea704a65420f035be050c5f36d252b5",
     "hooks/hook.py": "f41e18ab8ce7bf76ee6c0e17a04c67c3efefe5a7959ece1c1f09f6d16870387a",
     "profiles/SCHEMA.md": "6149a7e6a97f51ff5b647c2755c2a1772782237818113b6056e18fb3fc5b1d48",
     "profiles/research/install.md": "4ad6b5aa964d2df1b8c1aad541780cf3b2ac6aa840a8df2739f60052c412446c",
@@ -158,7 +158,7 @@
     "tests/test_hook_guard.py": "19bf0a5674e25c5ebb4f2ef0031a46c2bc471037fab6680f501181f6a0ed96e1",
     "tests/test_hook_lint.py": "6b46bebaac1d0dc8916fef117bc056a1b9f8efbc9afddd8b762f137a392bc27f",
     "tests/test_hook_scope.py": "541a02f40016d4d0aee000fbbb4466e225b50cc75cfe0200ef122b6cfdd88d58",
-    "tests/test_hooks_install.py": "d075cc50fc00a84235a6f7099c6dae352c84e7716cbc08c833062ac994dba859",
+    "tests/test_hooks_install.py": "0867ad9c83a2ca147692015319d9f5be8116df7f87e0350e3da44fed37782e39",
     "tests/test_interp.py": "a9e1aa1a8122cc41e8709c17833d1d0028e570910bab2447cb68236a319523d5",
     "tests/test_journal.py": "ff80c3096113c7933b1e2389fe5bc25dba2fba587d0b2e4309c5372ecd860f42",
     "tests/test_lab.py": "fddefc83dbb29731ec13475c37e36cfa32281c26b1a6e5801d437f9b4fe31c87",
@@ -192,7 +192,7 @@
     "tests/test_upgrade_gates.py": "998a52d288a23ed747ca228a349834d6cfc9c5c8143140a812b7c717490f5f40",
     "tests/test_upgrade_phase2_real.py": "ff454b80679ff22b95e0d5df2017a01dc18d96c0d17cafd3302d93ca025cd458",
     "tests/test_verdicts.py": "8f93d218deb6085d9ad9d388950c9dbb4120f294d56c6a8fce90e7c596658d7c",
-    "tests/test_version.py": "7fa1b405cc848c16858417747e158240eb5e5e7be685d3ff8125ebd4e589cbb5",
+    "tests/test_version.py": "d29fdfeeb47aab1d09fab479cb3f6b856bcde0eae4bf283f55f4d2db946b1fb8",
     "tests/test_worktrees.py": "b2b0722ca5fb764f16cf6bdc27bb47ad1dd61a5ec03700b69ef272a1a1fd364b",
     "tests/upgrade_fixtures.py": "128fd357fac9fe3bd061dc0ff3cfd6bf8ccc77c27333f3a563dd2570760f64ff"
   }

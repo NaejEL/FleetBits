@@ -47,11 +47,13 @@ NO_PYTHON = 'echo "harness hook skipped: no working Python interpreter" >&2'
 # HK-07: the command generated up to core 4.0.0, the interpreter fixed in it.
 _LEGACY = re.compile(r'^f="\$CLAUDE_PROJECT_DIR/%s"; \[ -f "\$f" \] \|\| exit 0; (?P<py>[^;]+?) "\$f" (?P<name>[a-z-]+); '
                      r'rc=\$\?; \[ "\$rc" -eq 2 \] && exit 2; exit 0$' % re.escape(HOOK_MARK))
-# The HK-07 command of cores 4.0.1 to 4.0.14, whose probe trusted the exit code alone.
+# The run-time commands of cores 4.0.1 to 4.0.14, whose probe trusted the exit code alone: the first
+# form (4.0.1, `for c in python python3 "py -3"; do $t $c -c ""`, `$p "$f" <name>`) and the reviewed one
+# (floor check, `"$p" $a "$f" <name>`). Any generated run-time command without the printed probe matches.
 _LEGACY_EXIT_PROBE = re.compile(
-    r'^f="\$CLAUDE_PROJECT_DIR/%s"; \[ -f "\$f" \] \|\| exit 0; t=; command -v timeout .*'
-    r'-c "import sys; sys\.exit\(sys\.version_info < \(\d+, \d+\)\)" >/dev/null 2>&1 && \{ p=\$c; break; \}; done; '
-    r'\[ -n "\$p" \] \|\| exit 0; "\$p" \$a "\$f" (?P<name>[a-z-]+); rc=\$\?; \[ "\$rc" -eq 2 \] && exit 2; exit 0$'
+    r'^f="\$CLAUDE_PROJECT_DIR/%s"; \[ -f "\$f" \] \|\| exit 0; t=; command -v timeout >/dev/null 2>&1 && '
+    r't="timeout 3"; p=; for c in (?:(?!sys\.stdout\.write).)*; done; \[ -n "\$p" \] \|\| exit 0; '
+    r'(?:\$p|"\$p" \$a) "\$f" (?P<name>[a-z-]+); rc=\$\?; \[ "\$rc" -eq 2 \] && exit 2; exit 0$'
     % re.escape(HOOK_MARK))
 
 
