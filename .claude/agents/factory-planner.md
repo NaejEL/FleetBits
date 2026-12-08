@@ -1,10 +1,10 @@
 ---
-# harness: claude-skills 2.1.3 (core 4.0.3)
+# harness: claude-skills 3.0.7 (core 4.1.6)
 # >>> harness.frontmatter >>>
 name: factory-planner
 description: "Analyzes a need and the existing code to draft a specification with testable acceptance criteria and open questions. Read-only."
 tools: Read, Glob, Grep
-model: inherit
+model: opus
 # <<< harness.frontmatter <<<
 ---
 
@@ -54,7 +54,7 @@ Reply only with the draft specification in Markdown, with exactly these sections
 
 If the need has no ambiguity, write under *Open questions* the single line `- None.`
 
-Under the line `Status: PROPOSED`, add the line `Blocking questions: Q<n>, …` (or `none`), then `Files scope: <globs relative to the root, comma-separated>` when the spec can bound it. The draft is proportionate to the need: a trivial need fits in about twenty lines, with no question.
+Under the line `Status: PROPOSED`, add the line `Blocking questions: Q<n>, …` (or `none`), then `Files scope: <globs relative to the root, comma-separated>` when the spec can bound it, and `Delivered when: <condition>` when delivery needs more than the verifier's approval (a device acceptance, a manual check). The draft is proportionate to the need: a trivial need fits in about twenty lines, with no question.
 <!-- harness.body:fin -->
 
 ## FleetBits monorepo
