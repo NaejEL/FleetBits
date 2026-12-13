@@ -41,20 +41,20 @@
 # workflows still set up for the pytest and pip-audit jobs: 158 passed,
 # 9 skipped on each.
 # ─────────────────────────────────────────────────────────────────────────────
-fastapi==0.165.0
-uvicorn[standard]==0.54.0
-sqlalchemy[asyncio]==2.1.9
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+sqlalchemy[asyncio]==2.1.10
 alembic==1.20.1
 asyncpg==0.32.0
 psycopg2-binary==2.9.13
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 PyJWT>=2.15.1
-bcrypt==5.0.0
+bcrypt==5.1.0
 httpx==0.29.0
-prometheus-fastapi-instrumentator==8.1.0
+prometheus-fastapi-instrumentator==8.1.1
 python-multipart==0.0.34
-protobuf==7.36.2
+protobuf==7.37.0
 starlette==1.10.0
 python-snappy==0.7.3
 
